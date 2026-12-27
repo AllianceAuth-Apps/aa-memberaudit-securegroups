@@ -25,18 +25,20 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 dynamic = ["version", "description"]
 dependencies = [
-    "aa-memberaudit>=5.0.2",
+    "aa-memberaudit>=5.5",
     "allianceauth>=5,<6",
     "allianceauth-securegroups>=0.10.1",
 ]
 
 [project.optional-dependencies]
-test = ["coverage", "factory_boy>=3.3,<4", "allianceauth-app-utils>=1.32"]
+test = ["coverage", "factory_boy>=3.3,<4", "allianceauth-app-utils>=1.35"]
 
 [project.urls]
 Homepage = "https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups"
