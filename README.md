@@ -34,6 +34,7 @@ The following filters are provided:
 - Compliance Filter
 - Corporation Role Filter
 - Corporation Title Filter
+- Home Station Filter
 - Skill Set Filter
 - Skill Point Filter
 - Time in Corporation Filter
@@ -106,7 +107,7 @@ pip uninstall aa-ma-securegroups
 And install the new Python package:
 
 ```sh
-pip uninstall aa-memberaudit-securegroups
+pip install aa-memberaudit-securegroups
 ```
 
 ### Step 3: Finalize App Update
@@ -134,4 +135,10 @@ The provided filters are defined as follows:
 | Skill Set | User has *at least one* character with *any of* the selected skill sets |
 | Role | User has a character (main or alt) in a certain corporation with a certain role |
 | Title | User has a character (main or alt) in a certain corporation with a certain title |
-| Time in Corporation | User has a character (main or alt) in a certain corporation with a certain title |
+| Home Station | User has a character (main or alt) with a certain home station (death clone) |
+| Time in Corporation | User's main character has been in its current corporation for at least X days |
+
+Some filters have additional options:
+
+- **Include alts** (Role, Title, Home Station): Alts only count when this option is enabled. By default, only the main character is checked.
+- **Reversed logic** (Compliance, Time in Corporation): Reverses the filter, so that it matches users who are *not* compliant, or whose main has been in its current corporation for *less* than X days.
