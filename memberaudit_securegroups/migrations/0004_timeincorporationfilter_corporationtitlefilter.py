@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("eveonline", "0017_alliance_and_corp_names_are_not_unique"),
         ("memberaudit_securegroups", "0003_add_corporation_role_filter_and_more"),

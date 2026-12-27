@@ -23,6 +23,8 @@ makemessages:
 		-l it_IT \
 		-l ja \
 		-l ko_KR \
+		-l nl_NL \
+		-l pl_PL \
 		-l ru \
 		-l uk \
 		-l zh_Hans \
@@ -45,16 +47,17 @@ compilemessages:
 		-l it_IT \
 		-l ja \
 		-l ko_KR \
+		-l nl_NL \
+		-l pl_PL \
 		-l ru \
 		-l uk \
 		-l zh_Hans
 
 coverage:
 	coverage run $(MANAGE_PY_PATH) test $(package) --keepdb --failfast && coverage html && coverage report -m
-	# coverage run --concurrency=multiprocessing $(MANAGE_PY_PATH) test --keepdb --failfast --timing --parallel --exclude-tag=exclude-parallel && coverage combine && coverage html && coverage report -m
-
-pylint:
-	pylint --load-plugins pylint_django $(package)
 
 graph_models:
 	python $(MANAGE_PY_PATH) graph_models $(package) --arrow-shape normal -o $(appname)_models.png
+
+test:
+	python $(MANAGE_PY_PATH) test $(package) --keepdb --failfast

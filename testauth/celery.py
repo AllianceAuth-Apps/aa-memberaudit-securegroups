@@ -11,7 +11,7 @@ from celery.app import trace
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "testauth.settings.local")
 
 
-from django.conf import settings  # noqa: E402
+from django.conf import settings
 
 app = Celery("testauth")
 

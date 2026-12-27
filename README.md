@@ -5,11 +5,11 @@ An Alliance Auth app that enables secure group management with Member Audit.
 [![release](https://img.shields.io/pypi/v/aa-memberaudit-securegroups?label=release)](https://pypi.org/project/aa-memberaudit-securegroups/)
 [![python](https://img.shields.io/pypi/pyversions/aa-memberaudit-securegroups)](https://pypi.org/project/aa-memberaudit-securegroups/)
 [![django](https://img.shields.io/pypi/djversions/aa-memberaudit-securegroups?label=django)](https://pypi.org/project/aa-memberaudit-securegroups/)
-[![CI/CD Pipeline](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml)
+[![CI/CD](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit-securegroups/graph/badge.svg?token=SqVuzCAEja)](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit-securegroups)
 [![license](https://img.shields.io/badge/license-GPLv3-green)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups#GPL-3.0-1-ov-file)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/zmh52wnfvM)
 
 ## Contents
@@ -34,6 +34,7 @@ The following filters are provided:
 - Compliance Filter
 - Corporation Role Filter
 - Corporation Title Filter
+- Home Station Filter
 - Skill Set Filter
 - Skill Point Filter
 - Time in Corporation Filter
@@ -106,7 +107,7 @@ pip uninstall aa-ma-securegroups
 And install the new Python package:
 
 ```sh
-pip uninstall aa-memberaudit-securegroups
+pip install aa-memberaudit-securegroups
 ```
 
 ### Step 3: Finalize App Update
@@ -134,4 +135,10 @@ The provided filters are defined as follows:
 | Skill Set | User has *at least one* character with *any of* the selected skill sets |
 | Role | User has a character (main or alt) in a certain corporation with a certain role |
 | Title | User has a character (main or alt) in a certain corporation with a certain title |
-| Time in Corporation | User has a character (main or alt) in a certain corporation with a certain title |
+| Home Station | User has a character (main or alt) with a certain home station (death clone) |
+| Time in Corporation | User's main character has been in its current corporation for at least X days |
+
+Some filters have additional options:
+
+- **Include alts** (Role, Title, Home Station): Alts only count when this option is enabled. By default, only the main character is checked.
+- **Reversed logic** (Compliance, Time in Corporation): Reverses the filter, so that it matches users who are *not* compliant, or whose main has been in its current corporation for *less* than X days.

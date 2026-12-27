@@ -63,7 +63,7 @@ class BaseFilter(models.Model):
     @property
     def name(self) -> str:
         """Return the name of the filter."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def process_filter(self, user: User) -> bool:
         """Process the filter
