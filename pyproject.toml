@@ -1,16 +1,17 @@
 [build-system]
-requires = ["flit_core >=3.2,<4"]
+requires = ["flit_core >=3.11,<4"]
 build-backend = "flit_core.buildapi"
 
 [project]
 name = "aa-memberaudit-securegroups"
 readme = "README.md"
 keywords = ["allianceauth", "memberaudit", "securegroups"]
-license = { file = "LICENSE" }
-maintainers = [{ name = "Erik Kalkoken", email = "kalkoken87@gmail.com" }]
+license = "GPL-3.0-only"
+license-files = ["LICENSE*"]
+maintainers = [{ name = "Erik Kalkoken", email = "erik.kalkoken@gmail.com" }]
 authors = [
     { name = "Peter Pfeufer", email = "develop@ppfeufer.de" },
-    { name = "Erik Kalkoken", email = "kalkoken87@gmail.com" },
+    { name = "Erik Kalkoken", email = "erik.kalkoken@gmail.com" },
     { name = "Rebecca Murphy", email = "rebecca@rcmurphy.me" },
 ]
 requires-python = ">=3.10"

@@ -5,7 +5,7 @@ An Alliance Auth app that enables secure group management with Member Audit.
 [![release](https://img.shields.io/pypi/v/aa-memberaudit-securegroups?label=release)](https://pypi.org/project/aa-memberaudit-securegroups/)
 [![python](https://img.shields.io/pypi/pyversions/aa-memberaudit-securegroups)](https://pypi.org/project/aa-memberaudit-securegroups/)
 [![django](https://img.shields.io/pypi/djversions/aa-memberaudit-securegroups?label=django)](https://pypi.org/project/aa-memberaudit-securegroups/)
-[![CI/CD Pipeline](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml)
+[![CI/CD](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit-securegroups/graph/badge.svg?token=SqVuzCAEja)](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit-securegroups)
 [![license](https://img.shields.io/badge/license-GPLv3-green)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups#GPL-3.0-1-ov-file)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
