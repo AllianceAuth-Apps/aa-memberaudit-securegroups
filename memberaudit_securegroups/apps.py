@@ -7,6 +7,8 @@ from memberaudit_securegroups import __title_translated__, __version__
 
 
 class MemberAuditSecureGroupsConfig(AppConfig):
+    """App config for Member Audit Secure Groups."""
+
     name = "memberaudit_securegroups"
     label = "memberaudit_securegroups"
     verbose_name = format_lazy(

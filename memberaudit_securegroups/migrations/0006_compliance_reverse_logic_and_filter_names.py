@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("memberaudit_securegroups", "0005_alter_corporationrolefilter_role"),
     ]

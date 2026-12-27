@@ -101,9 +101,7 @@ class CorporationRoleListFilter(admin.SimpleListFilter):
 
         return sorted(result, key=lambda o: o[1])
 
-    def queryset(
-        self, request, queryset  # pylint: disable=unused-argument
-    ) -> QuerySet | None:
+    def queryset(self, request, queryset) -> QuerySet | None:
         """Return queryset for a selected role.
 
         Args:
