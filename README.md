@@ -1,144 +1,180 @@
-# Member Audit Secure Groups
+<div align="center">
 
-An Alliance Auth app that enables secure group management with Member Audit.
+<h1>Member Audit Secure Groups</h1>
 
 [![release](https://img.shields.io/pypi/v/aa-memberaudit-securegroups?label=release)](https://pypi.org/project/aa-memberaudit-securegroups/)
 [![python](https://img.shields.io/pypi/pyversions/aa-memberaudit-securegroups)](https://pypi.org/project/aa-memberaudit-securegroups/)
-[![django](https://img.shields.io/pypi/djversions/aa-memberaudit-securegroups?label=django)](https://pypi.org/project/aa-memberaudit-securegroups/)
+[![alliance auth](https://img.shields.io/badge/alliance_auth-5.x-blue)](https://gitlab.com/allianceauth/allianceauth)
 [![CI/CD](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit-securegroups/graph/badge.svg?token=SqVuzCAEja)](https://codecov.io/github/AllianceAuth-Apps/aa-memberaudit-securegroups)
-[![license](https://img.shields.io/badge/license-GPLv3-green)](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups#GPL-3.0-1-ov-file)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/zmh52wnfvM)
 
-## Contents
+Manage your groups with Member Audit.<br>
+Built for Alliance Auth.
 
-- [Features](#features)
-- [Installation](#installation)
-- [Updating from aa-ma-securegroups](#updating-from-aa-ma-securegroups)
-- [Documentation](#documentation)
+**[Installation](#installation)** · **[User Guide](#user-guide)** · **[Discord](https://discord.gg/zmh52wnfvM)**
 
-> [!IMPORTANT]
-> This project is the official successor of the abandoned project [aa-ma-securegroups](https://github.com/ppfeufer/aa-ma-securegroups).
-> For instructions on how to update from an existing installation of the abandoned project please see [Updating from aa-ma-securegroups](#updating-from-aa-ma-securegroups)
+</div>
 
 ## Features
 
-Member Audit Secure Groups provides Secure Groups filters based on character information from Member Audit.
-The following filters are provided:
+Member Audit Secure Groups adds filters to [Secure Groups](https://github.com/Solar-Helix-Independent-Transport/allianceauth-secure-groups), so you can decide who gets into a group based on:
 
-- Activity Filter
-- Asset Filter
-- Character Age Filter
-- Compliance Filter
-- Corporation Role Filter
-- Corporation Title Filter
-- Home Station Filter
-- Skill Set Filter
-- Skill Point Filter
-- Time in Corporation Filter
+- **Activity**: Users who have recently been online in the game
+- **Assets**: Users who own a specific item, e.g. a capital ship
+- **Character age**: Users who have a character of a minimum age
+- **Compliance**: Users who have registered all their characters with Member Audit, or those who have not
+- **Corporation**: Users who have a specific role or title in one of your corporations, or have been in their corporation for a certain time
+- **Home station**: Users who have their death clone at a specific station or structure
+- **Skills**: Users who have trained one of your skill sets, or have enough skill points
+
+See [Filters](#filters) for how each filter works in detail.
+
+> [!NOTE]
+> Member Audit Secure Groups is an app for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth), the popular community platform for managing EVE Online groups. You need a running Alliance Auth installation to use it.
+
+### Related apps
+
+- [Member Audit](https://github.com/AllianceAuth-Apps/aa-memberaudit): Provides the character data for the filters (required)
+- [Secure Groups](https://github.com/Solar-Helix-Independent-Transport/allianceauth-secure-groups): Adds and removes the group members based on the filters (required)
 
 ## Installation
 
-This chapter explains how to install Member Audit Secure Groups (MASG).
+> [!IMPORTANT]
+> Are you still using the abandoned app [aa-ma-securegroups](https://github.com/ppfeufer/aa-ma-securegroups)? This app is its official successor. Please follow [Updating from aa-ma-securegroups](#updating-from-aa-ma-securegroups) instead.
 
 ### Step 1 - Check prerequisites
 
-1. MASG is a plugin for Alliance Auth. If you don't have Alliance Auth running already, please install it first before proceeding. (see the official [AA installation guide](https://allianceauth.readthedocs.io/en/latest/installation/auth/allianceauth/) for details)
+Please make sure you have the following installed and set up before continuing:
 
-2. MASG needs the app [Member Audit](https://github.com/AllianceAuth-Apps/aa-memberaudit) to function. Please make sure it is installed, before continuing.
+- [Alliance Auth](https://gitlab.com/allianceauth/allianceauth) 5
+- [Member Audit](https://github.com/AllianceAuth-Apps/aa-memberaudit) 5.5 or newer
+- [Secure Groups](https://github.com/Solar-Helix-Independent-Transport/allianceauth-secure-groups) 0.10.1 or newer
 
-3. MASG needs the app [Secure Groups](https://github.com/Solar-Helix-Independent-Transport/allianceauth-secure-groups) to function. Please make sure it is installed, before continuing.
-
-### Step 2: Install the app
+### Step 2 - Install app
 
 Make sure you are in the virtual environment (venv) of your Alliance Auth installation. Then install the newest release from PyPI:
 
-```sh
+```bash
 pip install aa-memberaudit-securegroups
 ```
 
-### Step 3: Configure Auth settings
+### Step 3 - Configure settings
 
-Add `memberaudit_securegroups` to your `INSTALLED_APPS`.
+Add `'memberaudit_securegroups'` to `INSTALLED_APPS` in your `local.py`.
 
-### Step 4: Finalize App Installation
+### Step 4 - Finalize installation
 
-Run migrations & copy static files
+Run migrations:
 
 ```bash
 python manage.py migrate
-python manage.py collectstatic --noinput
 ```
 
 Restart your supervisor services for Auth.
 
-Member Audit Secure Groups is now fully installed and you can setup your first secure groups.
+Congratulations! You are now ready to [set up your first smart group](#setting-up-a-smart-group).
 
-### Step 5: Setup secure groups (Optional)
+## Updating
 
-You can configure your secure groups on the admin site.
+```bash
+pip install -U aa-memberaudit-securegroups
 
-First create an Alliance Auth group that you want to become your smart group.
+python manage.py migrate
 
-Next create a Member Audit filter. You can find all available filters under "Secure Groups (Member Audit Integration)".
+python manage.py collectstatic --noinput
+```
 
-Finally create a smart group for that filter. You can find smart groups under "Secure Groups / Smart Groups".
+Finally restart your AA supervisor services.
 
-For more details on how to setup and configure secure groups please also see [Secure Groups](https://github.com/Solar-Helix-Independent-Transport/allianceauth-secure-groups).
+### Updating from aa-ma-securegroups
 
-## Updating from aa-ma-securegroups
+This app replaces the abandoned app aa-ma-securegroups. Your existing filters and smart groups are kept.
 
-MASG is designed to seamlessly replace the abandoned aa-ma-securegroups project.
-To update from an existing aa-ma-securegroups installation follow these steps:
+> [!WARNING]
+> This app requires Alliance Auth 5, but aa-ma-securegroups only runs on Alliance Auth 4. Please follow the [update instructions for Alliance Auth 5](https://gitlab.com/allianceauth/allianceauth/-/releases/v5.0.0), and replace the package as part of that update. Also check the other [prerequisites](#step-1---check-prerequisites).
 
-### Step 1: Uninstall the old Python package
+Make sure you are in the virtual environment (venv) of your Alliance Auth installation. Then uninstall the old package:
 
-Make sure you are in the virtual environment (venv) of your Alliance Auth installation.
-Then uninstall the old Python package:
-
-```sh
+```bash
 pip uninstall aa-ma-securegroups
 ```
 
-### Step 2: Install the new Python package
+Install the new package:
 
-And install the new Python package:
-
-```sh
+```bash
 pip install aa-memberaudit-securegroups
 ```
 
-### Step 3: Finalize App Update
-
-Run migrations & copy static files:
+Run migrations and copy static files:
 
 ```bash
 python manage.py migrate
+
 python manage.py collectstatic --noinput
 ```
 
-Restart your supervisor services for Auth.
+Finally restart your AA supervisor services.
 
-## Documentation
+## User Guide
 
-The provided filters are defined as follows:
+### Setting up a smart group
 
-| Filter Name | Matches if... |
-| -- | -- |
-| Activity | User has *at least one* character active within the last X days |
-| Age | User has *at least one* character over X days old |
-| Asset | User has *at least one* character with *any of* the assets defined |
-| Compliance | User has *all* characters registered on Member Audit |
-| Skill Point | User has *at least one* character with at least X skill points |
-| Skill Set | User has *at least one* character with *any of* the selected skill sets |
-| Role | User has a character (main or alt) in a certain corporation with a certain role |
-| Title | User has a character (main or alt) in a certain corporation with a certain title |
-| Home Station | User has a character (main or alt) with a certain home station (death clone) |
-| Time in Corporation | User's main character has been in its current corporation for at least X days |
+A smart group is an Alliance Auth group that is managed by Secure Groups. You set it up on the admin site:
+
+1. Create a normal Alliance Auth group, or choose an existing one.
+2. Create one or more filters under "Secure Groups (Member Audit Integration)". The description you enter is shown to your users.
+3. Create a smart group under "Secure Groups", then select your group and your filters.
+
+Users must pass **all** filters of a smart group. If you need other combinations, e.g. passing one of two filters, use the "Smart Filter: Expression" from Secure Groups.
+
+Please see [Secure Groups](https://github.com/Solar-Helix-Independent-Transport/allianceauth-secure-groups) for all other options of smart groups, e.g. adding users automatically or grace periods.
+
+### Example
+
+Let's say you want a group for capital pilots who have been in your corporation for at least 90 days:
+
+1. Create a skill set for capital pilots in Member Audit, unless you already have one.
+2. Create a "Smart Filter: Skill Set" and select that skill set.
+3. Create a "Smart Filter: Time in Corporation" and set the minimum days to 90.
+4. Create a smart group for your capital pilots group and select both filters.
+
+The time in corporation filter works for any corporation. To limit the group to your own members, also restrict the Alliance Auth group to the matching state, e.g. "Member".
+
+### Filters
+
+On the admin site all filter names start with "Smart Filter:".
+
+Name | Passes if ... | Checked characters
+-- | -- | --
+Activity | A character has logged in or out within the last X days | All
+Asset | A character owns at least one of the selected items | All
+Character Age | A character is more than X days old | All
+Compliance | All characters of the user are registered with Member Audit | All
+Corporation Role | A character has the selected role and is in one of the selected corporations. Roles that only apply at the headquarters, a base or other locations don't count. | Main, optionally alts
+Corporation Title | A character has the title and is in one of the selected corporations | Main, optionally alts
+Home Station (Death Clone) | A character has the selected home station | Main, optionally alts
+Skill Points | A character has more than X skill points | All
+Skill Set | A character has all required skills of at least one of the selected skill sets | All, mains only or alts only
+Time in Corporation | The main character has been in its current corporation for at least X days | Main
+
+Unless stated otherwise, one matching character is enough to pass a filter.
 
 Some filters have additional options:
 
-- **Include alts** (Role, Title, Home Station): Alts only count when this option is enabled. By default, only the main character is checked.
-- **Reversed logic** (Compliance, Time in Corporation): Reverses the filter, so that it matches users who are *not* compliant, or whose main has been in its current corporation for *less* than X days.
+Option | Filters | Description
+-- | -- | --
+Character type | Skill Set | Whether to check any character, mains only or alts only. The default is any character.
+Include alts | Corporation Role, Corporation Title, Home Station (Death Clone) | Also checks the alts of a user. By default, only the main character is checked.
+Reversed logic | Compliance, Time in Corporation | Reverses the filter, so that it passes users who are *not* compliant, or whose main character has been in its current corporation for *less* than X days.
+
+## Support & Contribution
+
+For bugs and feature requests, please open an [issue](https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups/issues). For questions, join our [Discord](https://discord.gg/zmh52wnfvM) server.
+
+Contributions are welcome! Please discuss your idea on Discord first.
+
+## Credits
+
+Many thanks to [Rebecca Claire Murphy](https://gitlab.com/rcmurphy) (aka Myrhea) for creating this app.
+
+"EVE", "EVE Online", "CCP", and all related logos and images are trademarks or registered trademarks of CCP hf.
