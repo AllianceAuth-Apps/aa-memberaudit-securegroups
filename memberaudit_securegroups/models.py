@@ -325,14 +325,8 @@ class ComplianceFilter(BaseFilter):
         return str(_("Compliance"))
 
     def process_filter(self, user: User) -> bool:
-        unregistered_characters = EveCharacter.objects.filter(
-            character_ownership__user=user, memberaudit_character__isnull=True
-        )
-
-        if self.reversed_logic:
-            return unregistered_characters.exists()
-
-        return not unregistered_characters.exists()
+        is_compliant = General.compliant_users().filter(pk=user.pk).exists()
+        return is_compliant != self.reversed_logic
 
     def audit_filter(self, users: QuerySet[User]) -> dict:
         unregistered_characters = EveCharacter.objects.filter(
@@ -348,19 +342,25 @@ class ComplianceFilter(BaseFilter):
                 f"{character_name}"
             )
 
-        all_memberaudit_users_ids = General.users_with_basic_access().values_list(
-            "id", flat=True
+        users_with_access_ids = set(
+            General.users_with_basic_access().values_list("id", flat=True)
         )
+        compliant_user_ids = set(General.compliant_users().values_list("id", flat=True))
 
         output = {}
         all_characters_message = _(
             "All characters have been added to {MEMBERAUDIT_APP_NAME}"
         ).format(MEMBERAUDIT_APP_NAME=MEMBERAUDIT_APP_NAME)
 
-        for user_id in all_memberaudit_users_ids:
+        # Secure Groups needs a result for every requested user
+        for user_id in users.values_list("id", flat=True):
             unregistered_chars = user_with_unregistered_characters.get(user_id)
 
-            if unregistered_chars:
+            is_compliant = user_id in compliant_user_ids
+
+            if is_compliant:
+                message = all_characters_message
+            elif unregistered_chars and user_id in users_with_access_ids:
                 missing_characters_message = ngettext(
                     singular="Missing character: ",
                     plural="Missing characters: ",
@@ -369,11 +369,10 @@ class ComplianceFilter(BaseFilter):
                 message = missing_characters_message + ", ".join(
                     sorted(unregistered_chars)
                 )
-                check = self.reversed_logic
             else:
-                message = all_characters_message
-                check = not self.reversed_logic
+                message = _("No audit information found")
 
+            check = is_compliant != self.reversed_logic
             output[user_id] = {"message": message, "check": check}
 
         return output

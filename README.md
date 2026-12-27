@@ -149,7 +149,7 @@ Name | Passes if ... | Checked characters
 Activity | A character has logged in or out within the last X days | All
 Asset | A character owns at least one of the selected items | All
 Character Age | A character is more than X days old | All
-Compliance | All characters of the user are registered with Member Audit | All
+Compliance | The user has access to Member Audit and all their characters are registered | All
 Corporation Role | A character has the selected role and is in one of the selected corporations. Roles that only apply at the headquarters, a base or other locations don't count. | Main, optionally alts
 Corporation Title | A character has the title and is in one of the selected corporations | Main, optionally alts
 Home Station (Death Clone) | A character has the selected home station | Main, optionally alts
@@ -165,7 +165,10 @@ Option | Filters | Description
 -- | -- | --
 Character type | Skill Set | Whether to check any character, mains only or alts only. The default is any character.
 Include alts | Corporation Role, Corporation Title, Home Station (Death Clone) | Also checks the alts of a user. By default, only the main character is checked.
-Reversed logic | Compliance, Time in Corporation | Reverses the filter, so that it passes users who are *not* compliant, or whose main character has been in its current corporation for *less* than X days.
+Reversed logic | Compliance, Time in Corporation | Reverses the filter, so that it passes users who are *not* compliant, or whose main character has been in its current corporation for *less* than X days. Reversed compliance also passes users without access to Member Audit, e.g. guests. To exclude them, restrict the Alliance Auth group to the matching states.
+
+> [!WARNING]
+> Don't use a smart group with the compliance filter to give users access to Member Audit. The filter only treats users with access as compliant, so they could be locked out or repeatedly added and removed. Grant access through a state or another group instead.
 
 ## Support & Contribution
 

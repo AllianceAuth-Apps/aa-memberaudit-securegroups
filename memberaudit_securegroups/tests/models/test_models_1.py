@@ -4,7 +4,12 @@ from typing import NamedTuple
 from django.utils.timezone import now
 from eveuniverse.tests.testdata.factories_2 import EveTypeFactory
 
-from app_utils.testdata_factories import EveCharacterFactory, EveCorporationInfoFactory
+from app_utils.testdata_factories import (
+    EveCharacterFactory,
+    EveCorporationInfoFactory,
+    UserFactory,
+    UserMainFactory,
+)
 from app_utils.testing import NoSocketsTestCase, add_character_to_user
 from memberaudit.app_settings import MEMBERAUDIT_APP_NAME
 from memberaudit.models import CharacterRole
@@ -394,6 +399,22 @@ class TestComplianceFilter_ProcessFiler(NoSocketsTestCase):
         # when/then
         self.assertTrue(self.compliance_filter_reversed.process_filter(user))
 
+    def test_should_return_false_when_registered_user_has_no_access(self):
+        # given
+        user = UserMainFactory()
+        CharacterFactory(user=user)
+
+        # when/then
+        self.assertFalse(self.compliance_filter.process_filter(user))
+
+    def test_should_return_true_when_registered_user_has_no_access_reversed(self):
+        # given
+        user = UserMainFactory()
+        CharacterFactory(user=user)
+
+        # when/then
+        self.assertTrue(self.compliance_filter_reversed.process_filter(user))
+
 
 class TestComplianceFilter_AuditFilter(NoSocketsTestCase):
     @classmethod
@@ -451,6 +472,55 @@ class TestComplianceFilter_AuditFilter(NoSocketsTestCase):
         self.assertTrue(result_user_2["check"])
         user_2_name = user_2.profile.main_character.character_name
         self.assertIn(user_2_name, result_user_2["message"])
+
+    def test_should_not_pass_requested_user_without_access(self):
+        # given
+        user_without_access = UserMainFactory()
+        UserMainBasicAccessFactory()  # not requested
+
+        # when
+        users = make_user_queryset(user_without_access)
+        result = self.compliance_filter.audit_filter(users)
+
+        # then
+        expected = {
+            user_without_access.pk: {
+                "check": False,
+                "message": "No audit information found",
+            },
+        }
+        self.assertDictEqual(result, expected)
+
+    def test_should_pass_requested_user_without_access_reversed(self):
+        # given
+        user_without_access = UserMainFactory()
+        UserMainBasicAccessFactory()  # not requested
+
+        # when
+        users = make_user_queryset(user_without_access)
+        result = self.compliance_filter_reversed.audit_filter(users)
+
+        # then
+        expected = {
+            user_without_access.pk: {
+                "check": True,
+                "message": "No audit information found",
+            },
+        }
+        self.assertDictEqual(result, expected)
+
+    def test_should_not_pass_user_with_access_but_without_characters(self):
+        # given
+        user = UserFactory(permissions=["memberaudit.basic_access"])
+
+        # when
+        result = self.compliance_filter.audit_filter(make_user_queryset(user))
+
+        # then
+        expected = {
+            user.pk: {"check": False, "message": "No audit information found"},
+        }
+        self.assertDictEqual(result, expected)
 
     def test_should_return_audit_data_for_non_compliant_user_with_1_character(self):
         # when
