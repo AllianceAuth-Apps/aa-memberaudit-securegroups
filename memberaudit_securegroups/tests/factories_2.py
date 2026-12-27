@@ -50,6 +50,7 @@ class AssetFilterFactory(
 ):
     class Meta:
         model = AssetFilter
+        skip_postgeneration_save = True
 
     @factory.post_generation
     def assets(self, create, extracted, **kwargs):
@@ -73,6 +74,7 @@ class CorporationRoleFilterFactory(
 ):
     class Meta:
         model = CorporationRoleFilter
+        skip_postgeneration_save = True
 
     role = CharacterRole.Role.DIRECTOR
 
@@ -90,6 +92,7 @@ class CorporationTitleFilterFactory(
 ):
     class Meta:
         model = CorporationTitleFilter
+        skip_postgeneration_save = True
 
     title = "title"
 
@@ -125,6 +128,7 @@ class SkillSetFilterFilterFactory(
 ):
     class Meta:
         model = SkillSetFilter
+        skip_postgeneration_save = True
 
     character_type = SkillSetFilter.CharacterType.ANY
 
