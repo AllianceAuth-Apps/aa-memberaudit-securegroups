@@ -36,7 +36,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["coverage", "factory_boy", "allianceauth-app-utils>=1.32"]
+test = ["coverage", "factory_boy>=3.3,<4", "allianceauth-app-utils>=1.32"]
 
 [project.urls]
 Homepage = "https://github.com/AllianceAuth-Apps/aa-memberaudit-securegroups"
